@@ -1,5 +1,32 @@
 #include "OpenCVArmorDetectorNode.hpp"
 
+/*
+ *  This method displays a frame to your screen.
+ */
+void show_frame(cv::Mat &frame)
+{
+    std::vector<uchar> buf;
+    cv::resize(frame, frame, cv::Size(640, 480));
+    cv::imencode(".jpg", frame, buf, {cv::IMWRITE_JPEG_QUALITY, 20});
+    cv::imshow("Detection Frame", cv::imdecode(buf, cv::IMREAD_COLOR));
+    if (cv::waitKey(1) == 27)
+    {
+        cv::destroyAllWindows();
+        rclcpp::shutdown();
+    }
+}
+
+/*
+ *  Made to untwist
+ */
+void draw_rotated_rect(cv::Mat &frame, std::vector<cv::Point2f> &vertices)
+{
+    cv::line(frame, vertices[0], vertices[1], cv::Scalar(0, 255, 0), 2);
+    cv::line(frame, vertices[1], vertices[3], cv::Scalar(0, 255, 0), 2);
+    cv::line(frame, vertices[3], vertices[2], cv::Scalar(0, 255, 0), 2);
+    cv::line(frame, vertices[2], vertices[0], cv::Scalar(0, 255, 0), 2);
+}
+
 OpenCVArmorDetectorNode::OpenCVArmorDetectorNode(const rclcpp::NodeOptions &options) : Node("opencv_armor_detector", options)
 {
   RCLCPP_INFO(get_logger(), "OpenCVArmorDetectorNode has been started.");
@@ -131,7 +158,15 @@ void OpenCVArmorDetectorNode::imageCallback(
 
   // Call the detector's search method with both HSV ranges
   std::vector<_Float32> points = detector->search(frame);
-
+  std::vector<cv::Point2f> visPoints;
+  if (points.size() > 0) {
+    for (int i = 0; i < 4; i++) {
+      visPoints.emplace_back(cv::Point2f(points[i * 2], points[i * 2 + 1]));
+    }
+  }
+  cv::Mat visFrame = frame.clone();
+  draw_rotated_rect(visFrame, visPoints);
+  show_frame(visFrame);
   // Prep the message to be published
   vision_msgs::msg::KeyPoints keypoints_msg;
 

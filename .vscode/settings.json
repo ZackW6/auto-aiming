@@ -75,5 +75,14 @@
         "semaphore": "cpp",
         "stop_token": "cpp"
     },
-    "cmake.sourceDirectory": "/home/purduerm/ros2-ws/auto-aiming/src/prm_autobot_2023"
+    "cmake.sourceDirectory": "/home/purduerm/ros2-ws/auto-aiming/src/prm_autobot_2023",
+    "ROS2.distro": "humble",
+    "python.autoComplete.extraPaths": [
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ]
 }
