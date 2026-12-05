@@ -16,5 +16,5 @@ class CameraPublisherNode : public rclcpp::Node {
         int frame_count;
         //changing_rate_of_spinning.avi  imgs                        spinning_and_moving_target.avi  target_spinning_and_sentry_moving.avi
         //far_back_spin_and_move.avi     moving_but_no_spinning.avi  spinning_in_place.avi
-        std::string videoPath = "/home/user-accounts/public/spintop/target_spinning_and_sentry_moving.avi";
+        std::string videoPath = "/home/user-accounts/public/spintop/spinning_and_moving_target.avi";
 };

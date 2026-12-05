@@ -25,7 +25,6 @@ add_library(OpenCVArmorDetector STATIC src/OpenCVArmorDetector.cpp)
 target_link_libraries(OpenCVArmorDetector ${OpenCV_LIBS} Eigen3::Eigen)
 
 add_executable(OpenCVArmorDetectorNode src/OpenCVArmorDetectorNode.cpp)
-add_executable(sim_publisher_node src/sim_publisher_node.cpp)
 target_link_libraries(OpenCVArmorDetectorNode OpenCVArmorDetector ${OpenCV_LIBS})
 
 ament_target_dependencies(OpenCVArmorDetectorNode 
@@ -38,13 +37,6 @@ ament_target_dependencies(OpenCVArmorDetectorNode
   ament_index_cpp
 )
 
-ament_target_dependencies(sim_publisher_node
-  rclcpp
-  sensor_msgs
-  image_transport
-  cv_bridge
-  OpenCV
-)
 
 ament_target_dependencies(OpenCVArmorDetector
   rclcpp
@@ -59,7 +51,6 @@ target_link_libraries(test_OpenCVArmorDetector OpenCVArmorDetector)
 # Install the node + new sim node
 install(TARGETS 
   OpenCVArmorDetectorNode
-  sim_publisher_node
   DESTINATION lib/${PROJECT_NAME})
 
 # Install resources directory

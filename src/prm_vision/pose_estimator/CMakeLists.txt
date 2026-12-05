@@ -56,4 +56,10 @@ install(TARGETS PoseEstimatorNode
 
 ament_export_include_directories(include)
 ament_export_dependencies(rclcpp sensor_msgs cv_bridge vision_msgs Eigen3 tf2)
+
+install(DIRECTORY
+  launch
+  DESTINATION share/${PROJECT_NAME}/
+)
+
 ament_package()

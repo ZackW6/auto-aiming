@@ -11,13 +11,4 @@ def generate_launch_description():
             output='screen',
             emulate_tty=True,
         ),
-
-        # Camera publisher node - publishes video frames to camera/image_raw topic
-        Node(
-            package='opencv_armor_detector',
-            executable='sim_publisher_node',
-            name='sim_publisher',
-            output='screen',
-            emulate_tty=True,
-        ),
     ])
